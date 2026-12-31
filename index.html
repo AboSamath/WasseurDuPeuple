@@ -2,134 +2,143 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Espace Thé — Menu</title>
-  <meta name="description" content="Menu de l'espace de thé — boissons, cocktails glacés, café et smoothies.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light only">
+  <meta name="theme-color" content="#0A6B35">
+  <title>Wasseur du Peuple : thés wass chauds et glacés à Thiès</title>
+  <meta name="description" content="Thés chauds, cocktails glacés et smoothies à base de wass, à Thiès. Consultez le menu et commandez en ligne, en livraison ou à emporter.">
+  <meta property="og:title" content="Wasseur du Peuple">
+  <meta property="og:description" content="Le wass, brûlant ou glacé. Commandez en ligne à Thiès.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_SN">
+  <meta property="og:url" content="https://abosamath.github.io/WasseurDuPeuple/">
+  <meta property="og:image" content="https://abosamath.github.io/WasseurDuPeuple/images/partage.jpg">
+  <link rel="icon" href="images/icone.png">
+  <link rel="apple-touch-icon" href="images/icone.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;700&family=Bagel+Fat+One&display=swap">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-  <div class="orange-motif orange-motif-top" aria-hidden="true"></div>
-  <div class="orange-motif orange-motif-bottom" aria-hidden="true"></div>
-  <main class="menu-shell">
-    <header class="hero">
-      <div class="hero-glow"></div>
-      <div class="logo-wrap">
-        <img class="brand-logo" src="log.PNG" alt="Logo Espace Thé">
-      </div>
-      <div class="brand-mark">MENU</div>
-      <p class="eyebrow">ESPACE THÉ</p>
-      <h1>Nos créations</h1>
-      <p class="intro">Entrez dans l'univers du Wasseur du Peuple et découvrez ses créations uniques.</p>
-    </header>
+  <a class="evitement" href="#menu">Aller au menu</a>
 
-    <nav class="category-nav" aria-label="Catégories">
-      <a href="#wass">Wass chaud</a>
-      <a href="#chaud">Glacés Simples</a>
-      <!-- <a href="#simples">Cocktails</a> -->
-      <a href="#composes">Glacés Composés</a>
-      <a href="#coffee">Thé & Café</a>
-      <a href="#smoothies">Smoothies</a>
-    </nav>
+  <header class="hero">
+    <div class="barre">
+      <img src="images/logo.webp" width="480" height="380" alt="Wasseur du Peuple">
+      <nav aria-label="Navigation principale">
+        <a href="#menu">Menu</a>
+        <a href="#livraison">Livraison</a>
+        <a href="#kiosque">Le kiosque</a>
+      </nav>
+    </div>
+    <div class="accroche">
+      <h1>Le wass, brûlant ou glacé</h1>
+      <p>Thés chauds, cocktails glacés et smoothies à base de wass. On vous livre à Thiès, ou vous passez les prendre.</p>
+      <a class="bouton" href="#menu">Choisir mes boissons</a>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <div class="soleil"></div>
+      <div class="comptoir" id="comptoir"></div>
+    </div>
+  </header>
 
-    <section id="wass" class="menu-section">
-      <div class="section-heading">
-        <span class="section-number">01</span>
-        <div><p class="kicker">Boissons chaudes</p><h2>Nos Wass Chaud</h2></div>
-      </div>
-      <div class="items">
-        <article class="item"><div><h3>Wass Simple <small>(+ supp. Gingembre)</small></h3></div><strong>350 <span>(500)</span></strong></article>
-        <article class="item"><div><h3>Wass Bouye</h3></div><strong>500</strong></article>
-        <article class="item"><div><h3>Wass Ananas <small>(PM)</small></h3></div><strong>600 <span>(300)</span></strong></article>
-        <article class="item"><div><h3>Wass Menthe & Tropical <small>(PM)</small></h3></div><strong>600 <span>(300)</span></strong></article>
+  <main>
+    <section id="menu" class="menu">
+      <h2>Le menu</h2>
+      <nav class="rayons" id="rayons" aria-label="Catégories du menu"></nav>
+      <div id="etageres"></div>
+      <noscript><p>Le menu a besoin de JavaScript pour s'afficher. Pour commander, appelez le <a href="tel:+221773078523">77 307 85 23</a>.</p></noscript>
+    </section>
+
+    <section id="livraison" class="livraison">
+      <div class="cadre">
+        <h2>Commander sans se déplacer</h2>
+        <ol>
+          <li><h3>Remplissez votre commande</h3><p>Ajoutez vos boissons depuis le menu, avec la taille qui vous convient.</p></li>
+          <li><h3>Dites-nous où vous êtes</h3><p>Un quartier et un repère suffisent. Vous pouvez aussi joindre votre position.</p></li>
+          <li><h3>Envoyez sur WhatsApp</h3><p>Le message est déjà rédigé. La boutique vous répond pour confirmer. Les frais de livraison se fixent avec le livreur, selon votre position.</p></li>
+        </ol>
       </div>
     </section>
 
-    <section id="chaud" class="menu-section accent-section">
-      <div class="section-heading">
-        <span class="section-number">02</span>
-        <div><p class="kicker">Créations</p><h2>Nos Wass Cocktails Glacés Simples</h2></div>
-      </div>
-      <div class="items">
-        <article class="item"><div><h3>Grenadine <small>(simple et consorts)</small></h3></div><strong>1000</strong></article>
-        <article class="item"><div><h3>Dégradé de Grenadine</h3></div><strong>1000</strong></article>
-        <article class="item"><div><h3>Ananas</h3></div><strong>1000</strong></article>
-        <article class="item"><div><h3>Modjito Wass glacé menthe</h3></div><strong>1000</strong></article>
+    <section id="kiosque" class="kiosque">
+      <img src="images/kiosque.webp" width="1100" height="1035" loading="lazy" alt="Le comptoir en bois du Wasseur du Peuple, éclairé en début de soirée">
+      <div>
+        <h2>Le kiosque</h2>
+        <p>Le wass se boit aussi sur place, au comptoir ou en terrasse.</p>
+        <address>HLM Sofraco, Thiès<br><a href="tel:+221773078523">77 307 85 23</a></address>
+        <a class="bouton contour" href="https://www.google.com/maps/search/?api=1&query=HLM+Sofraco+Thi%C3%A8s+S%C3%A9n%C3%A9gal" target="_blank" rel="noopener">Trouver HLM Sofraco sur la carte</a>
       </div>
     </section>
-
-    <!-- <section id="simples" class="menu-section">
-      <div class="section-heading">
-        <span class="section-number">03</span>
-        <div><p class="kicker">Glacé</p><h2>Nos Wass Cocktails<br>Glacés Simples</h2></div>
-      </div>
-      <div class="items">
-        <article class="item"><div><h3>Modjito Wass glacé menthe</h3></div><strong>1000</strong></article>
-      </div>
-    </section> -->
-
-    <section id="composes" class="menu-section">
-      <div class="section-heading">
-        <span class="section-number">03</span>
-        <div><p class="kicker">Créations</p><h2>Nos Wass Cocktails<br>Glacés Composés</h2></div>
-      </div>
-      <div class="items">
-        <article class="item"><div><h3>Passion ananas</h3></div><strong>2000</strong></article>
-        <article class="item"><div><h3>Passion fraises</h3></div><strong>2000</strong></article>
-        <article class="item"><div><h3>Maad Passion</h3></div><strong>2000</strong></article>
-        <article class="item"><div><h3>Mangue passion</h3></div><strong>2000</strong></article>
-        <article class="item"><div><h3>Fraise Mandarine</h3></div><strong>2000</strong></article>
-      </div>
-    </section>
-
-    <section id="coffee" class="menu-section compact">
-      <div class="section-heading">
-        <span class="section-number">04</span>
-        <div><p class="kicker">Boissons chaudes</p><h2>Service Café</h2></div>
-      </div>
-      <div class="service-card">
-        <p><b>Café Touba</b> <span>200</span></p>
-        <p>Café bourgeois</p>
-        <p>Chocolat chaud</p>
-      </div>
-    </section>
-
-    <section id="smoothies" class="menu-section compact">
-      <div class="section-heading">
-        <span class="section-number">05</span>
-        <div><p class="kicker">Frais & onctueux</p><h2>Nos smoothies</h2></div>
-      </div>
-      <div class="smoothie-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;">
-          <div>
-            <h3>Créations à base de Wass</h3>
-            <p>Goût exclusif</p>
-          </div>
-          <strong style="color:var(--gold);font-size:1rem;white-space:nowrap;">2000</strong>
-        </div>
-      </div>
-    </section>
-
-    <!-- <section id="smoothies" class="menu-section compact">
-      <div class="section-heading">
-        <span class="section-number">05</span>
-        <div><p class="kicker">Frais & onctueux</p><h2>Nos Smoothies</h2></div>
-      </div>
-      <div class="smoothie-card">
-        <h3>Créations à base de Wass</h3>
-        <p>Goût exclusif</p>
-      </div>
-      <strong style="color:var(--gold);font-size:1rem;white-space:nowrap;">2000</strong>
-    </section> -->
-
-    <footer>
-      <div class="footer-line"></div>
-      <p>Hlm Sofraco, Thies</p>
-      <a href="tel:+221773078523">77 307 85 23</a>
-    </footer>
   </main>
-  <script src="script.js"></script>
+
+  <footer><p>Wasseur du Peuple, HLM Sofraco, Thiès</p></footer>
+
+  <button class="panier" id="ouvrir" type="button" hidden>
+    <span id="panier-resume"></span><strong>Voir ma commande</strong>
+  </button>
+  <p class="vocal" id="annonce" role="status"></p>
+
+  <dialog id="commande" aria-labelledby="titre-commande">
+    <div class="tete">
+      <h2 id="titre-commande">Ma commande</h2>
+      <button type="button" class="fermer" id="fermer" aria-label="Fermer">×</button>
+    </div>
+
+    <form id="formulaire" novalidate>
+      <ul id="lignes" class="lignes"></ul>
+      <p id="vide">Votre commande est vide. Fermez cette fenêtre pour choisir une boisson.</p>
+
+      <div id="suite">
+        <fieldset class="choix">
+          <legend>Comment la recevoir ?</legend>
+          <label><input type="radio" name="mode" value="livraison" checked><span>Livraison</span></label>
+          <label><input type="radio" name="mode" value="retrait"><span>À emporter</span></label>
+        </fieldset>
+
+        <label class="champ">Votre nom
+          <input name="nom" autocomplete="name" aria-describedby="err-nom"><span class="erreur" id="err-nom"></span></label>
+        <label class="champ">Votre téléphone
+          <input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="77 123 45 67" aria-describedby="err-tel"><span class="erreur" id="err-tel"></span></label>
+
+        <div id="bloc-adresse">
+          <label class="champ">Quartier
+            <input name="quartier" autocomplete="address-level3" aria-describedby="err-quartier"><span class="erreur" id="err-quartier"></span></label>
+          <label class="champ">Repère pour vous trouver
+            <input name="repere" placeholder="Près de la mosquée, portail bleu" aria-describedby="err-repere"><span class="erreur" id="err-repere"></span></label>
+          <button type="button" class="lien" id="position">Joindre ma position</button>
+          <p class="note" id="position-etat" role="status"></p>
+        </div>
+
+        <label class="champ">Pour quand ?
+          <select name="quand"><option value="">Dès que possible</option><option value="heure">À une heure précise</option></select></label>
+        <label class="champ" id="bloc-heure" hidden>Heure souhaitée
+          <input name="heure" type="time" aria-describedby="err-heure"><span class="erreur" id="err-heure"></span></label>
+
+        <fieldset class="choix" id="paiements"><legend>Paiement</legend></fieldset>
+
+        <label class="champ">Une précision ? (facultatif)
+          <textarea name="note" rows="2" placeholder="Peu sucré, sans glaçons"></textarea></label>
+
+        <dl class="total" id="total"></dl>
+        <p class="erreur" id="err-general" role="alert"></p>
+        <button class="bouton large" type="submit">Envoyer sur WhatsApp</button>
+      </div>
+    </form>
+
+    <div id="envoi" hidden>
+      <h3>Dernière étape : envoyez le message dans WhatsApp</h3>
+      <p>La boutique ne reçoit rien tant que le message n'est pas envoyé. Elle vous répondra pour confirmer.</p>
+      <a class="bouton large" id="rouvrir" target="_blank" rel="noopener">Ouvrir WhatsApp</a>
+      <button type="button" class="bouton contour large" id="copier">Copier le message</button>
+      <button type="button" class="lien" id="modifier">Modifier ma commande</button>
+      <button type="button" class="lien" id="terminer">Message envoyé, vider le panier</button>
+    </div>
+  </dialog>
+
+  <script src="config.js?v=3"></script>
+  <script src="menu.js?v=3"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
