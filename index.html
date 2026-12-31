@@ -3,8 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light only">
-  <meta name="theme-color" content="#0A6B35">
+  <meta name="color-scheme" content="light only" id="meta-schema">
+  <meta name="theme-color" content="#0A6B35" id="meta-couleur">
+  <script>
+    // Avant l'affichage, pour éviter un flash : choix mémorisé, sinon réglage du téléphone.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("wasseur-theme"); } catch (e) {}
+      if (t !== "jour" && t !== "nuit") t = matchMedia("(prefers-color-scheme: dark)").matches ? "nuit" : "jour";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
   <title>Wasseur du Peuple : thés wass chauds et glacés à Thiès</title>
   <meta name="description" content="Thés chauds, cocktails glacés et smoothies à base de wass, à Thiès. Consultez le menu et commandez en ligne, en livraison ou à emporter.">
   <meta property="og:title" content="Wasseur du Peuple">
@@ -18,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;700&family=Bagel+Fat+One&display=swap">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <a class="evitement" href="#menu">Aller au menu</a>
@@ -27,10 +36,14 @@
     <div class="barre">
       <img src="images/logo.webp" width="480" height="380" alt="Wasseur du Peuple">
       <nav aria-label="Navigation principale">
-        <a href="#menu">Menu</a>
+        <a class="nav-menu" href="#menu">Menu</a>
         <a href="#livraison">Livraison</a>
-        <a href="#kiosque">Le kiosque</a>
+        <a href="#kiosque">Kiosque</a>
       </nav>
+      <button class="theme" id="theme" type="button" aria-label="Mode nuit" aria-pressed="false">
+        <svg class="lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="jour" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17a7 7 0 0 1 14 0ZM2 19h20v2H2ZM11 3h2v4h-2ZM3.5 7.9l1.4-1.4 2.5 2.5L6 10.4ZM16.600 9l2.500-2.500 1.400 1.400L18 10.400Z"/></svg>
+      </button>
     </div>
     <div class="accroche">
       <h1>Le wass, brûlant ou glacé</h1>
@@ -139,6 +152,6 @@
 
   <script src="config.js?v=3"></script>
   <script src="menu.js?v=3"></script>
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

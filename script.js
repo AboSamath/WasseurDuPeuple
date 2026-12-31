@@ -14,21 +14,21 @@
     const g = "liq" + n++, c = p.couleurs;
     if (p.verre === "chaud") return `<svg viewBox="0 0 120 170" aria-hidden="true">
       <g fill="#9CCB9F" transform="translate(50 52)">${FEUILLES}</g>
-      <path d="M26 66H94L86 170H34Z" fill="#fff" stroke="#06351C" stroke-width="3"/>
+      <path d="M26 66H94L86 170H34Z" class="trait" fill="#fff" stroke-width="3"/>
       <path d="M29.5 98H90.5L87 146H33Z" fill="${c[0]}"/>
       ${marque(122)}
-      <rect x="21" y="58" width="78" height="11" rx="5" fill="#06351C"/></svg>`;
+      <rect class="couvercle" x="21" y="58" width="78" height="11" rx="5"/></svg>`;
     const stops = c.map((x, i) => `<stop offset="${c.length > 1 ? i / (c.length - 1) : 0}" stop-color="${x}"/>`).join("");
     const glacons = p.onctueux
-      ? '<path d="M27 64C27 40 46 46 50 34C58 22 78 36 76 46C92 44 94 54 93 64Z" fill="#FFF3E4" stroke="#06351C" stroke-width="3"/>'
+      ? '<path d="M27 64C27 40 46 46 50 34C58 22 78 36 76 46C92 44 94 54 93 64Z" class="trait" fill="#FFF3E4" stroke-width="3"/>'
       : '<g fill="#fff" fill-opacity=".5" stroke="#fff" stroke-width="2"><rect x="38" y="72" width="20" height="20" rx="4" transform="rotate(-12 48 82)"/><rect x="62" y="80" width="19" height="19" rx="4" transform="rotate(16 71 89)"/><rect x="44" y="98" width="17" height="17" rx="4" transform="rotate(24 52 106)"/></g>';
     return `<svg viewBox="0 0 120 170" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1">${stops}</linearGradient></defs>
-      <path d="M66 150L82 14L98 6" fill="none" stroke="#0A6B35" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M66 150L82 14L98 6" class="paille" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M22 50H98L87 170H33Z" fill="#fff"/><path d="M24 64H96L87 170H33Z" fill="url(#${g})"/>
-      ${glacons}${p.menthe ? `<g fill="#0A6B35" transform="translate(38 62)">${FEUILLES}</g>` : ""}
-      <path d="M22 50H98L87 169H33Z" fill="none" stroke="#06351C" stroke-width="3" stroke-linejoin="round"/>
+      ${glacons}${p.menthe ? `<g class="menthe" transform="translate(38 62)">${FEUILLES}</g>` : ""}
+      <path d="M22 50H98L87 169H33Z" class="trait" fill="none" stroke-width="3" stroke-linejoin="round"/>
       ${marque(140)}
-      <rect x="17" y="46" width="86" height="7" rx="3.5" fill="#06351C"/></svg>`;
+      <rect class="couvercle" x="17" y="46" width="86" height="7" rx="3.5"/></svg>`;
   }
   $("comptoir").innerHTML = ["wass-simple", "degrade", "mojito", "mangue-passion"]
     .filter(id => produits[id]).map(id => verre(produits[id])).join("");
@@ -187,6 +187,22 @@
     fenetre.close();
   });
 
+  /* ---------- Jour / nuit ---------- */
+  const racine = document.documentElement;
+  function theme(t) {
+    const nuit = t === "nuit";
+    racine.dataset.theme = t;
+    $("theme").setAttribute("aria-pressed", nuit);
+    $("meta-schema").content = nuit ? "dark only" : "light only";
+    $("meta-couleur").content = nuit ? "#041A11" : "#0A6B35";
+  }
+  theme(racine.dataset.theme === "nuit" ? "nuit" : "jour");
+  $("theme").addEventListener("click", () => {
+    const t = racine.dataset.theme === "nuit" ? "jour" : "nuit";
+    theme(t);
+    try { localStorage.setItem("wasseur-theme", t); } catch (e) {}
+  });
+
   /* ---------- Catégorie en cours ---------- */
   const liens = [...document.querySelectorAll(".rayons a")];
   const obs = new IntersectionObserver(es => es.forEach(e => {
@@ -198,6 +214,10 @@
     });
   }), { rootMargin: "-20% 0px -75% 0px" });
   document.querySelectorAll(".rayon").forEach(s => obs.observe(s));
+
+  // Fond uni sous les catégories seulement quand la barre est collée en haut
+  new IntersectionObserver(([e]) => $("rayons").classList.toggle("colle", !e.isIntersecting && e.boundingClientRect.top < 0))
+    .observe(document.querySelector(".menu h2"));
 
   afficher();
   // Les anciens liens directs (#wass, #composes…) visent des sections créées ci-dessus.
